@@ -1,9 +1,3 @@
-"""Antarmuka web (Streamlit). Jalankan:  python -m streamlit run app.py
-
-Semua fitur berjalan otomatis: pencarian Boolean (AND, OR, NOT) yang menyesuaikan dengan cara pengguna mengetik,
-koreksi salah ketik dan wildcard, perluasan sinonim, pencarian makna (transformer, bila paketnya terpasang),
-dan pembaruan data otomatis (baris baru di data/dataset_clean.csv terdeteksi dan di-index ulang).
-"""
 import re
 
 import streamlit as st
@@ -20,8 +14,6 @@ st.set_page_config(page_title="Pencarian Skripsi dan Jurnal UNJ", page_icon="ðŸ”
 @st.cache_resource(show_spinner="Memuat data dan membangun index... (pertama kali dengan pencarian makna bisa beberapa menit)",
                    max_entries=1)
 def load_engine(tanda):
-    # 'tanda' (waktu ubah + ukuran berkas) hanya dipakai sebagai kunci cache: bila CSV atau kamus sinonim berubah,
-    # index dibangun ulang otomatis. Vektor makna hanya dihitung untuk dokumen baru.
     engine = SearchEngine(CSV, CACHE)
     engine.makna_galat = None
     if makna_tersedia():
@@ -121,9 +113,6 @@ def cari(mode):
 
 
 if query.strip():
-    # Penyesuaian otomatis: bila pengguna memakai operator (AND, OR, NOT, kurung, kutip), query dibaca persis seperti
-    # yang ditulis. Bila hanya mengetik kata biasa, semua kata harus ada (AND); kalau tidak ada dokumen yang memuat
-    # semuanya, pencarian dilonggarkan otomatis (salah satu kata cukup) dan hasilnya diberi keterangan.
     eksplisit = bool(re.search(r"\b(AND|OR|NOT)\b|[()\"]", query))
     t_results, info = cari("boolean")
     dilonggarkan = False
