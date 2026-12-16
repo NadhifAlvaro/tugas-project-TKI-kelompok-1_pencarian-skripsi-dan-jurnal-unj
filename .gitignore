@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# cache yang dibuat otomatis oleh aplikasi
+data/tokens_cache.pkl
+data/embeddings_*.npz
+*.pkl
+# cache hasil panen (besar dan bisa diunduh ulang)
+harvest/cache*/
+harvest/*_raw.csv
