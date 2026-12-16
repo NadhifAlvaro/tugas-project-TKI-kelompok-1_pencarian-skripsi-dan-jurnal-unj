@@ -1,0 +1,56 @@
+
+
+# --- pelaku dan jenjang pendidikan ---
+siswa;murid
+guru;pengampu
+dosen;lecturer
+paud;anak usia dini
+sd;sekolah dasar
+smp;sekolah menengah pertama
+sma;sekolah menengah atas
+smk;sekolah menengah kejuruan
+umkm;usaha mikro kecil menengah
+bei;bursa efek indonesia
+ipa;ilmu pengetahuan alam
+ips;ilmu pengetahuan sosial
+pkn;pendidikan kewarganegaraan
+pjok;pendidikan jasmani olahraga kesehatan
+# --- istilah penelitian dan pembelajaran ---
+kuesioner;angket;questionnaire
+wawancara;interview
+evaluasi;asesmen;assessment
+daring;online
+luring;offline
+keterampilan;kecakapan;skill
+pengaruh;dampak
+rancangan;perancangan;desain
+software;perangkat lunak
+website;situs web;laman web
+aplikasi;app
+kecerdasan buatan;artificial intelligence;ai
+pandemi;covid
+# --- psikologi ---
+kecemasan;anxiety;ansietas
+karakter;watak
+kepemimpinan;pemimpin;leadership;leader
+# --- ekonomi dan manajemen ---
+karyawan;pegawai
+kinerja;performa
+pelanggan;konsumen
+kualitas;mutu
+merek;brand
+laba;keuntungan;profit
+investasi;penanaman modal
+loyalitas;kesetiaan
+# --- olahraga ---
+atlet;olahragawan
+kebugaran;kesegaran jasmani
+sepakbola;sepak bola;football
+bulutangkis;badminton
+# --- tambahan (ejaan lain dan padanan umum) ---
+stres;stress
+efektivitas;efektifitas
+pemasaran;marketing
+hemat;irit
+tik;informatika
+
