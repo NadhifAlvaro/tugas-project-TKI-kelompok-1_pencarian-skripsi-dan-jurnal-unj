@@ -1,3 +1,0 @@
-# Opsional: pencarian makna (transformer). Unduhan besar (PyTorch + model sekitar 470 MB).
-# Pasang dengan: python -m pip install -r requirements-opsional.txt
-sentence-transformers
