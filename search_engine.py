@@ -1,18 +1,3 @@
-"""
-Mesin pencari skripsi dan jurnal UNJ: pre-processing, inverted index, TF-IDF, BM25, dokumen serupa,
-boolean retrieval (AND, OR, NOT), tolerant retrieval (koreksi ejaan dan wildcard), perluasan sinonim,
-pembaruan data otomatis, dan (opsional) pencarian makna dengan transformer.
-Inverted index dan ranking ditulis sendiri (Python standar). Pustaka luar: Sastrawi (stemming),
-pandas, numpy, dan opsional sentence-transformers.
-Semua modul ada di berkas ini, berurutan: pembaca query boolean, tolerant retrieval, kamus sinonim,
-pencarian makna, lalu mesin pencari.
-
-Aturan data (dibaca setiap aplikasi dimuat atau berkas CSV berubah):
-  - Baris yang SUDAH punya doc_id dianggap bersih (hanya judul/abstrak kosong yang dibuang).
-  - Baris tanpa doc_id dianggap data mentah baru: diberi doc_id lanjutan, lalu dibersihkan (judul kosong, abstrak
-    kurang dari 30 kata, abstrak bukan Bahasa Indonesia, dan duplikat dibuang). Berkas CSV tidak diubah.
-  - Kata kunci yang kosong diisi otomatis (5 kata TF-IDF dari judul dan abstrak) dan ditandai pada kolom kk_otomatis.
-"""
 import glob
 import hashlib
 import heapq
@@ -63,15 +48,11 @@ study research results method purpose aim""".split())
 # ---------------------------------------------------------------------------------------------------------
 # BOOLEAN RETRIEVAL: pembaca query (AND, OR, NOT, kurung, frasa)
 # Parser query boolean: AND, OR, NOT, tanda kurung, dan frasa dalam tanda kutip.
-#
 # Aturan:
 #   - Operator hanya AND, OR, NOT dengan HURUF KAPITAL (kata biasa "dan", "atau", "tidak" bukan operator).
 #   - Dua kata berdampingan tanpa operator dianggap AND.
 #   - Prioritas: NOT, lalu AND, lalu OR. Tanda kurung mengubah urutan.
 #   - "frasa dalam kutip" dianggap semua kata di dalamnya harus muncul (indeks belum menyimpan posisi kata).
-#
-# Pohon hasil parse (tuple):
-#   ("term", "kata")        ("and", [node, ...])      ("or", [node, ...])      ("not", node)
 # ---------------------------------------------------------------------------------------------------------
 OPERATORS = {"AND", "OR", "NOT"}
 _TOKEN = re.compile(r'\(|\)|"[^"]*"|[^\s()"]+')
@@ -181,14 +162,6 @@ def to_text(node):
     return "(" + sep.join(to_text(n) for n in node[1]) + ")"
 
 
-# ---------------------------------------------------------------------------------------------------------
-# TOLERANT RETRIEVAL: k-gram, jarak edit (koreksi ejaan), wildcard
-# Tolerant retrieval (mengikuti bab "tolerant retrieval" Manning dkk., 2008):
-#   - indeks k-gram (bigram dengan penanda awal/akhir kata) atas kosakata kata asli,
-#   - koreksi ejaan: kandidat dari k-gram (koefisien Jaccard), dipilih dengan jarak edit,
-#   - wildcard query (* dan ?), memakai k-gram untuk mempersempit kandidat lalu dicocokkan dengan regex.
-# Kosakata yang dipakai adalah kosakata koleksi sendiri (bukan kamus luar).
-# ---------------------------------------------------------------------------------------------------------
 def kgrams(kata, k=2):
     s = "$" + kata + "$"
     return {s[i:i + k] for i in range(len(s) - k + 1)}
@@ -361,17 +334,7 @@ class Sinonim:
         return dict(self.peta.get((stem,), {}))
 
 
-# ---------------------------------------------------------------------------------------------------------
-# PENCARIAN MAKNA (transformer), opsional
-# Pencarian makna (transformer) sebagai tambahan di atas BM25 / TF-IDF (hybrid).
-#
-# Dokumen diubah sekali menjadi vektor (embedding), disimpan di data/embeddings_<model>.npz, dan hanya dokumen baru yang
-# dihitung ulang saat data bertambah. Pada saat pencarian, query diubah menjadi vektor lalu dibandingkan dengan kosinus.
-#
-# Pustaka tambahan (opsional): sentence-transformers. Bila tidak terpasang, fitur ini mati dan aplikasi tetap berjalan.
-# Model bawaan bersifat multibahasa (termasuk Bahasa Indonesia). Ganti MODEL_BAWAAN bila ingin mencoba model lain,
-# misalnya model khusus Bahasa Indonesia; kualitasnya pada abstrak skripsi perlu diuji dengan query uji Anda sendiri.
-# ---------------------------------------------------------------------------------------------------------
+
 MODEL_BAWAAN = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
