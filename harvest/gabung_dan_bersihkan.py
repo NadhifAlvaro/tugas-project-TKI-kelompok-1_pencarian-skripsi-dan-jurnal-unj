@@ -1,12 +1,5 @@
-"""
-Gabungkan skripsi_raw.csv dan jurnal_raw.csv menjadi dataset_clean.csv (siap dipakai aplikasi pencarian).
-
-    python gabung_dan_bersihkan.py
-"""
 import argparse
-
 import pandas as pd
-
 import harvest_common as hc
 
 MIN_KATA = 30
