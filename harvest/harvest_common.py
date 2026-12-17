@@ -6,7 +6,6 @@ import time
 
 import requests
 
-# ISI dengan email Anda supaya pengelola situs bisa menghubungi bila ada masalah.
 KONTAK = "isi-email-anda@contoh.com"
 HEADERS = {"User-Agent": f"Tugas-Kuliah-TKI-UNJ (akademik, non-komersial; kontak: {KONTAK})"}
 CACHE_DIR = "cache_html"
