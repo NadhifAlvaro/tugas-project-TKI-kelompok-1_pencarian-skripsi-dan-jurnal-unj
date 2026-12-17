@@ -1,14 +1,5 @@
 """
-Panen skripsi dari repositori UNJ (EPrints) lewat halaman HTML.
-
-Jalur yang diakses HANYA:  /view/year/TAHUN.html  dan  /ID/  (halaman record).
-Jalur /cgi/ (dilarang robots.txt) tidak pernah dibuka.
-Nama penulis, pembimbing, dan email TIDAK disimpan.
-
-Contoh:
-    python harvest_repo_html.py --probe 9922          # uji satu record
-    python harvest_repo_html.py --probe-tahun 2021    # uji halaman daftar per tahun
-    python harvest_repo_html.py                       # panen 600 skripsi
+python harvest_repo_html.py                    
 """
 import argparse
 import csv
