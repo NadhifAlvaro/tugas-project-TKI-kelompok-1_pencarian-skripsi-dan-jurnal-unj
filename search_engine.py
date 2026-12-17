@@ -15,14 +15,11 @@ from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 FIELDS = ["judul", "kata_kunci", "abstrak"]
 DEFAULT_WEIGHTS = {"judul": 2.0, "kata_kunci": 1.0, "abstrak": 1.0}
 K1, B = 1.5, 0.75
-BOBOT_SINONIM = 0.5          # bobot kata sinonim dibanding kata yang diketik (1.0)
-MIN_FREK_KOREKSI = 3         # koreksi ejaan hanya ke kata yang muncul minimal 3 kali di koleksi (hindari kata langka/singkatan)
-BATAS_SINONIM_DF = 0.30      # sinonim yang muncul di lebih dari 30% dokumen dianggap terlalu umum dan tidak dipakai
-N_KK = 5                     # jumlah kata kunci otomatis
+BOBOT_SINONIM = 0.5          
+MIN_FREK_KOREKSI = 3         
+BATAS_SINONIM_DF = 0.30      
+N_KK = 5                     
 VERSI_PREPROSES = "v1"
-# Kata yang dibuang pre-processing karena bentuk dasarnya (hasil stemming) tergolong stopword, misalnya
-# "kinerja" -> "kerja", "kemampuan" -> "mampu", "penggunaan" -> "guna". Agar query boolean tetap memuatnya,
-# kata-kata itu dicari lewat index tambahan (bentuk aslinya, diberi awalan "~"). "kerja" sendiri juga disertakan.
 KEEP_STOP = {"kerja"}
 
 EN_STOP = set("""a an the and or of to in on at for from by with without as is are was were be been being this that
