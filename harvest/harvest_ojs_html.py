@@ -1,16 +1,3 @@
-"""
-Panen artikel jurnal dari OJS UNJ (journal.unj.ac.id) lewat halaman HTML.
-
-Sesuai robots.txt: jeda minimal 5 detik, dan hanya membuka halaman arsip, terbitan, dan artikel.
-Jalur /search, /login, /user/, $$$call$$$, /citationstylelanguage/, /notification/, /submission/,
-dan /unj/cache/ tidak pernah dibuka. PDF tidak diunduh. Nama penulis tidak disimpan.
-
-Contoh:
-    python harvest_ojs_html.py --list-journals
-    python harvest_ojs_html.py --probe-terbitan https://journal.unj.ac.id/unj/index.php/japa/issue/view/2674
-    python harvest_ojs_html.py --probe-artikel   https://journal.unj.ac.id/unj/index.php/japa/article/view/NNNN
-    python harvest_ojs_html.py --journals japa jpd perduli ...    # panen 600 artikel
-"""
 import argparse
 import csv
 import random
